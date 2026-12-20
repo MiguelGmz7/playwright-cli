@@ -3,13 +3,19 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test:cucumber": "cucumber-js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "@playwright/cli": "^0.1.27"
