@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(playwright-cli:*)",
+      "Bash(npx cucumber-js:*)",
+      "Bash(npm run test:cucumber:*)"
+    ]
+  }
+}
