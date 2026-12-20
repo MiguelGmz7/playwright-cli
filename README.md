@@ -28,6 +28,17 @@ npm --version
 
 ## 2. Install everything
 
+### 2.0 First: install `playwright-cli` and check it works
+
+Run these two commands before anything else:
+
+```bash
+npm install -g @playwright/cli@latest
+playwright-cli --help
+```
+
+The first command installs the `playwright-cli` command on your machine. The second one prints the list of commands. If you see the list, the install worked.
+
 ### 2.1 Install the project packages
 
 From the project folder:
@@ -54,12 +65,11 @@ npm install -D @playwright/test @cucumber/cucumber tsx ts-node typescript @types
 npm install @playwright/cli
 ```
 
-### 2.2 Install `playwright-cli` as a global command
+### 2.2 Check the `playwright-cli` version
 
-The agent runs commands like `playwright-cli open ...`, so it should be available everywhere:
+The agent runs commands like `playwright-cli open ...`, so the command must be available everywhere (see step 2.0):
 
 ```bash
-npm install -g @playwright/cli@latest
 playwright-cli --version
 ```
 
@@ -209,7 +219,25 @@ Automate features/loginSauce.feature against https://www.saucedemo.com
 
 Bob will first run the scenarios in a browser, then generate the code, then run the tests.
 
-### Step 4: Run the tests yourself
+### Step 4: Watch what the agent is doing
+
+While the agent works, open the Playwright dashboard in a terminal:
+
+```bash
+playwright-cli show
+```
+
+It shows the browser sessions the agent opened, so you can follow each action live.
+
+Other options:
+
+```bash
+playwright-cli show --port=0     # run as a server on a random port
+playwright-cli show --annotate   # annotation mode: draw on the page and leave comments for the agent
+playwright-cli show --kill       # stop the dashboard
+```
+
+### Step 5: Run the tests yourself
 
 ```bash
 npm run test:cucumber
@@ -266,8 +294,10 @@ Every action prints the equivalent Playwright code ("Ran Playwright code"). The 
 
 ## 8. Quick summary
 
-1. `npm install`, then `npm install -g @playwright/cli@latest`, then `npx playwright install chromium`.
-2. Make sure the `playwright-cli` skill is in `.claude/skills/playwright-cli/`.
-3. Write a `.feature` file in `features/`.
-4. Pick the **Playwright Agent** mode in Bob and ask it to automate the feature.
-5. Run `npm run test:cucumber`.
+1. `npm install -g @playwright/cli@latest`, then `playwright-cli --help` to check it.
+2. `npm install`, then `npx playwright install chromium`.
+3. Make sure the `playwright-cli` skill is in `.claude/skills/playwright-cli/`.
+4. Write a `.feature` file in `features/`.
+5. Pick the **Playwright Agent** mode in Bob and ask it to automate the feature.
+6. Run `playwright-cli show` in a terminal to watch what the agent does.
+7. Run `npm run test:cucumber`.
