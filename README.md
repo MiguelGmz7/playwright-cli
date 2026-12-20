@@ -221,13 +221,15 @@ Bob will first run the scenarios in a browser, then generate the code, then run 
 
 ### Step 4: Watch what the agent is doing
 
-While the agent works, open the Playwright dashboard in a terminal:
+The agent starts the dashboard by itself. Right after it opens the browser with `playwright-cli open`, it runs:
 
 ```bash
 playwright-cli show
 ```
 
-It shows the browser sessions the agent opened, so you can follow each action live.
+The dashboard shows the browser sessions the agent opened, so you can follow each action live. When the agent finishes its whole task (exploring, writing the code and running the tests), it closes the browser and stops the dashboard with `playwright-cli show --kill`. It does this even if the task ends early or fails.
+
+You can also run `playwright-cli show` yourself in a terminal at any time.
 
 Other options:
 
@@ -299,5 +301,5 @@ Every action prints the equivalent Playwright code ("Ran Playwright code"). The 
 3. Make sure the `playwright-cli` skill is in `.claude/skills/playwright-cli/`.
 4. Write a `.feature` file in `features/`.
 5. Pick the **Playwright Agent** mode in Bob and ask it to automate the feature.
-6. Run `playwright-cli show` in a terminal to watch what the agent does.
+6. The agent runs `playwright-cli show` for you, so you can watch it work (or run it yourself).
 7. Run `npm run test:cucumber`.
